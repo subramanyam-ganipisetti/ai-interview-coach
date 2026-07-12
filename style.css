@@ -1,0 +1,105 @@
+body {
+    background-color: #0f172a;
+}
+
+.stApp {
+    background: linear-gradient(135deg, #0f172a, #111827);
+}
+
+/* Headings */
+
+h1, h2, h3, h4, h5, h6 {
+    color: white;
+    font-weight: 700;
+}
+
+p, label {
+    color: #d1d5db;
+}
+
+/* Dashboard Cards */
+
+div[data-testid="stMetric"] {
+    background: #1e293b;
+    border-radius: 18px;
+    padding: 22px;
+    border: 1px solid #2563eb;
+    box-shadow: 0 0 15px rgba(37,99,235,.20);
+    transition: all .3s ease;
+}
+
+div[data-testid="stMetric"]:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 25px rgba(37,99,235,.45);
+}
+
+/* Buttons */
+
+.stButton > button {
+    width: 100%;
+    border-radius: 12px;
+    background: linear-gradient(90deg,#2563eb,#1d4ed8);
+    color: white;
+    border: none;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.stButton > button:hover {
+    background: linear-gradient(90deg,#1d4ed8,#1e40af);
+    transform: scale(1.02);
+}
+
+/* Text Inputs */
+
+.stTextInput input {
+    border-radius: 12px;
+    border: 1px solid #334155;
+}
+
+textarea {
+    border-radius: 12px;
+    border: 1px solid #334155;
+}
+
+/* Sidebar */
+
+section[data-testid="stSidebar"] {
+    background: #111827;
+    border-right: 1px solid #1e3a8a;
+}
+
+/* Progress Bar */
+
+.stProgress > div > div > div {
+    background: linear-gradient(90deg,#2563eb,#38bdf8);
+}
+
+/* Success */
+
+div[data-testid="stAlert"] {
+    border-radius: 12px;
+}
+
+/* Horizontal Line */
+
+hr {
+    border: none;
+    height: 1px;
+    background: #334155;
+}
+
+/* Scrollbar */
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #2563eb;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #111827;
+}
