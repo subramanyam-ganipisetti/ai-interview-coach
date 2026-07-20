@@ -1,4 +1,0 @@
-streamlit
-pypdf
-groq
-python-dotenv

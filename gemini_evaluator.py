@@ -12,6 +12,16 @@ client = Groq(
 
 def evaluate_answer(question, answer):
 
+    if answer.strip() == "":
+        return {
+            "score": 0,
+            "strengths": "No strengths.",
+            "weaknesses": "No answer provided.",
+            "feedback": "Please answer the question.",
+            "ideal_answer": "",
+            "missing_concepts": []
+        }
+
     prompt = f"""
 You are an expert technical interviewer.
 
@@ -22,21 +32,6 @@ Candidate Answer:
 {answer}
 
 Evaluate the answer.
-
-Scoring Rules:
-- 0 = Completely wrong or irrelevant answer.
-- 2 = Very poor answer.
-- 4 = Basic understanding.
-- 6 = Average answer.
-- 8 = Good answer.
-- 10 = Excellent answer.
-
-Also provide:
-1. Strengths
-2. Weaknesses
-3. Overall feedback
-4. Ideal interview answer
-5. Missing concepts
 
 Return ONLY valid JSON.
 
@@ -65,7 +60,7 @@ Return ONLY valid JSON.
                 }
             ],
             temperature=0.3,
-            max_tokens=500
+            max_tokens=700
         )
 
         text = response.choices[0].message.content.strip()
@@ -73,7 +68,14 @@ Return ONLY valid JSON.
         if text.startswith("```"):
             text = text.replace("```json", "").replace("```", "").strip()
 
-        return json.loads(text)
+        result = json.loads(text)
+
+        result["score"] = max(
+            0,
+            min(10, int(result["score"]))
+        )
+
+        return result
 
     except Exception as e:
 
@@ -81,7 +83,7 @@ Return ONLY valid JSON.
             "score": 0,
             "strengths": "",
             "weaknesses": "",
-            "feedback": f"Error: {str(e)}",
+            "feedback": str(e),
             "ideal_answer": "",
             "missing_concepts": []
         }
